@@ -1,0 +1,1 @@
+# ortaq-2026-qanun-ai
