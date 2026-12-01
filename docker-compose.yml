@@ -1,0 +1,42 @@
+
+services:
+  db:
+    # PostgreSQL деректер базасының нұсқасы
+    image: postgres:16
+
+    # Контейнердің атауы
+    container_name: qanun_postgres
+
+    # Контейнерді автоматты түрде қайта іске қосу
+    restart: unless-stopped
+
+    # Құпия конфигурацияны .env файлынан алу
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    # Деректер базасына тек жергілікті компьютерден қосылу
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      # Деректерді тұрақты сақтау
+      - postgres_data:/var/lib/postgresql/data
+
+      # Кестелерді автоматты түрде құру
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+      # Бастапқы мәліметтерді автоматты түрде енгізу
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+    # PostgreSQL жұмысын автоматты тексеру
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+# Деректерді сақтайтын Docker Volume
+volumes:
+  postgres_data:
