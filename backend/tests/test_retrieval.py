@@ -1,4 +1,8 @@
+import asyncio
+
+from app.config import settings
 from app.models.legal import LegalArticle, LegalDocument
+from app.services import assistant as assistant_service
 from app.services.assistant import _stays_inside_context
 from app.services.retrieval import search_articles
 
@@ -35,3 +39,56 @@ def test_model_reply_with_unknown_article_is_rejected() -> None:
     context = [{"article_number": "36", "text": "сынақ"}]
     assert _stays_inside_context("36-бап бойынша сынақ мерзімі шартта жазылады.", context)
     assert not _stays_inside_context("99-бап бойынша айыппұл бар.", context)
+    assert not _stays_inside_context("136-бап бойынша сынақ мерзімі бар.", context)
+    assert not _stays_inside_context("Дерекқорда мұндай ереже жоқ.", context)
+
+
+def test_gemini_runs_first_and_openai_is_only_the_fallback(monkeypatch) -> None:
+    calls: list[str] = []
+
+    async def gemini(system: str, payload: str) -> None:
+        calls.append("gemini")
+        return None
+
+    async def openai(system: str, payload: str) -> str:
+        calls.append("openai")
+        return "36-бап"
+
+    monkeypatch.setattr(settings, "gemini_api_key", "local-test")
+    monkeypatch.setattr(settings, "openai_api_key", "local-test")
+    monkeypatch.setattr(assistant_service, "_gemini", gemini)
+    monkeypatch.setattr(assistant_service, "_openai", openai)
+
+    text, model = asyncio.run(assistant_service._ask_model("сұрақ", "kk", []))
+
+    assert calls == ["gemini", "openai"]
+    assert text == "36-бап"
+    assert model == "openai"
+
+
+def test_a_gemini_answer_does_not_call_openai(monkeypatch) -> None:
+    async def gemini(system: str, payload: str) -> str:
+        return "36-бап бойынша шартта жазылады."
+
+    async def openai(system: str, payload: str) -> str:
+        raise AssertionError("OpenAI should stay unused when Gemini answers")
+
+    monkeypatch.setattr(settings, "gemini_api_key", "local-test")
+    monkeypatch.setattr(settings, "openai_api_key", "local-test")
+    monkeypatch.setattr(assistant_service, "_gemini", gemini)
+    monkeypatch.setattr(assistant_service, "_openai", openai)
+
+    text, model = asyncio.run(assistant_service._ask_model("сұрақ", "kk", []))
+
+    assert model == "gemini"
+    assert text is not None
+
+
+def test_article_number_in_the_question_selects_that_article_only() -> None:
+    other = _article()
+    other.article_id = 2
+    other.article_number = "136"
+    other.article_title = "Басқа бап"
+    other.article_text = "Бұл 136-баптың мәтіні."
+    hits = search_articles([_article(), other], "36-бап не дейді")
+    assert [hit.article.article_number for hit in hits] == ["36"]

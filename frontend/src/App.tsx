@@ -125,7 +125,13 @@ export default function App() {
             </p>
           ) : null}
 
-          {answer ? <AnswerPanel answer={answer} label={answer.ai_used ? text.fromModel : text.fromDatabase} emptyLabel={text.noCitation} /> : null}
+          {answer ? (
+            <AnswerPanel
+              answer={answer}
+              label={sourceLabel(answer, text.fromDatabase, text.fromModel)}
+              emptyLabel={text.noCitation}
+            />
+          ) : null}
         </section>
 
         <aside className="space-y-4">
@@ -175,6 +181,13 @@ export default function App() {
       </main>
     </div>
   )
+}
+
+function sourceLabel(answer: AskResponse, databaseLabel: string, modelLabel: string) {
+  if (answer.model === "gemini") return "Gemini"
+  if (answer.model === "openai") return "OpenAI"
+  if (answer.model === "database") return databaseLabel
+  return answer.ai_used ? modelLabel : databaseLabel
 }
 
 function AnswerPanel({

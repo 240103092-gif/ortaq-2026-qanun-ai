@@ -30,10 +30,11 @@ def create_app() -> FastAPI:
 
         @app.get("/{full_path:path}", include_in_schema=False)
         async def spa(full_path: str) -> FileResponse:
-            candidate = FRONTEND_DIST / full_path
-            if full_path and candidate.is_file():
+            root = FRONTEND_DIST.resolve()
+            candidate = (root / full_path).resolve()
+            if full_path and candidate.is_file() and root in candidate.parents:
                 return FileResponse(candidate)
-            return FileResponse(FRONTEND_DIST / "index.html")
+            return FileResponse(root / "index.html")
 
     return app
 

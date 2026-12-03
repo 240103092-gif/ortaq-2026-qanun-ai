@@ -61,7 +61,9 @@ does not replace professional legal advice.
 
 Under development — ORTAQ 2026.
 
-The assistant reads PostgreSQL and answers only from rows already in the database.
+The assistant reads PostgreSQL and answers only from verified articles already in the database.
+Gemini is the primary model. OpenAI is called only when Gemini does not answer.
+Both keys stay in the backend `.env`.
 Verified article text is not loaded yet. Amanzhol will add those rows later.
 Until then a question returns the loaded directions and the official source link,
 and it does not invent an article number.

@@ -54,3 +54,5 @@ class HealthOut(BaseModel):
     cases: int
     ai_provider: str
     ai_configured: bool
+    gemini_configured: bool
+    openai_configured: bool

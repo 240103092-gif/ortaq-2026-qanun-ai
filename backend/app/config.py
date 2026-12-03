@@ -51,10 +51,16 @@ class Settings(BaseSettings):
         return [item.strip() for item in self.cors_origins.split(",") if item.strip()]
 
     @property
-    def ai_configured(self) -> bool:
-        if self.ai_provider == "openai":
-            return bool(self.openai_api_key.strip())
+    def gemini_configured(self) -> bool:
         return bool(self.gemini_api_key.strip())
+
+    @property
+    def openai_configured(self) -> bool:
+        return bool(self.openai_api_key.strip())
+
+    @property
+    def ai_configured(self) -> bool:
+        return self.gemini_configured or self.openai_configured
 
 
 def _quote(value: str) -> str:

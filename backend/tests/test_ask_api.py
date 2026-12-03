@@ -15,6 +15,9 @@ def test_health_reads_the_seeded_database() -> None:
     assert body["articles"] == 0
     assert body["cases"] == 0
     assert body["ai_configured"] is False
+    assert body["ai_provider"] == "gemini"
+    assert body["gemini_configured"] is False
+    assert body["openai_configured"] is False
 
 
 def test_ask_does_not_invent_an_article_before_texts_are_loaded() -> None:

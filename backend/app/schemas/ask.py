@@ -30,6 +30,7 @@ class AskResponse(BaseModel):
     catalog: list[CatalogItem]
     grounded: bool
     ai_used: bool
+    model: Literal["gemini", "openai", "database"] | None = None
     articles_in_database: int
     cases_in_database: int
     disclaimer: str

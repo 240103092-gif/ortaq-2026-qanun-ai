@@ -28,8 +28,10 @@ async def health(session: AsyncSession = Depends(get_session)) -> HealthOut:
         documents=int(documents or 0),
         articles=int(articles or 0),
         cases=int(cases or 0),
-        ai_provider=settings.ai_provider,
+        ai_provider="gemini",
         ai_configured=settings.ai_configured,
+        gemini_configured=settings.gemini_configured,
+        openai_configured=settings.openai_configured,
     )
 
 

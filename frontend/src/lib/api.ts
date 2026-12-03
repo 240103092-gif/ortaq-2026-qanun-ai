@@ -44,6 +44,7 @@ export type AskResponse = {
   catalog: CatalogItem[]
   grounded: boolean
   ai_used: boolean
+  model: "gemini" | "openai" | "database" | null
   articles_in_database: number
   cases_in_database: number
   disclaimer: string

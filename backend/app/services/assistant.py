@@ -45,9 +45,14 @@ async def answer_question(session: AsyncSession, question: str, language: str) -
     case_count = await session.scalar(select(func.count()).select_from(LegalCase)) or 0
 
     article_hits = search_articles(articles, question)
-    case_hits = search_cases(cases, question)
+    matched_ids = {hit.article.article_id for hit in article_hits}
+    case_hits = [
+        hit
+        for hit in search_cases(cases, question)
+        if hit.case.article_id in matched_ids
+    ]
 
-    if not article_hits and not case_hits:
+    if not article_hits:
         catalog = await _catalog(session)
         return AskResponse(
             answer=_empty_answer(language, catalog),
@@ -56,6 +61,7 @@ async def answer_question(session: AsyncSession, question: str, language: str) -
             catalog=catalog,
             grounded=True,
             ai_used=False,
+            model=None,
             articles_in_database=int(article_count),
             cases_in_database=int(case_count),
             disclaimer=DISCLAIMER[language],
@@ -63,13 +69,14 @@ async def answer_question(session: AsyncSession, question: str, language: str) -
 
     citations = _citations(article_hits, case_hits)
     context = _context_payload(article_hits, case_hits)
-    ai_text = await _ask_model(question, language, context) if settings.ai_configured else None
-    if ai_text and _stays_inside_context(ai_text, context):
+    ai_text, model = await _ask_model(question, language, context)
+    if ai_text and model and _stays_inside_context(ai_text, context):
         answer = ai_text
         ai_used = True
     else:
         answer = _plain_answer(language, article_hits, case_hits)
         ai_used = False
+        model = "database"
 
     return AskResponse(
         answer=answer,
@@ -78,6 +85,7 @@ async def answer_question(session: AsyncSession, question: str, language: str) -
         catalog=[],
         grounded=True,
         ai_used=ai_used,
+        model=model,  # type: ignore[arg-type]
         articles_in_database=int(article_count),
         cases_in_database=int(case_count),
         disclaimer=DISCLAIMER[language],
@@ -196,22 +204,30 @@ def _plain_answer(language: str, article_hits, case_hits) -> str:
     return "\n\n".join(parts)
 
 
-def _stays_inside_context(answer: str, context: list[dict]) -> bool:
-    """Reject a model reply that cites an article number the database rows do not contain."""
-    allowed = {
-        str(row.get("article_number", "")).lower().replace(" ", "")
+def _number_digits(value: str) -> str:
+    return "".join(character for character in value if character.isdigit())
+
+
+def _cited_numbers(answer: str) -> set[str]:
+    return {_number_digits(match) for match in _ARTICLE_NUMBER.findall(answer) if _number_digits(match)}
+
+
+def _allowed_numbers(context: list[dict]) -> set[str]:
+    return {
+        _number_digits(str(row.get("article_number", "")))
         for row in context
-        if row.get("article_number")
+        if row.get("article_number") and _number_digits(str(row["article_number"]))
     }
-    for match in _ARTICLE_NUMBER.findall(answer):
-        compact = re.sub(r"\s+", "", match.lower())
-        digits = "".join(character for character in compact if character.isdigit())
-        if not any(digits and digits in item for item in allowed):
-            return False
-    return True
 
 
-async def _ask_model(question: str, language: str, context: list[dict]) -> str | None:
+def _stays_inside_context(answer: str, context: list[dict]) -> bool:
+    """Accept a reply only when every cited article number is one of the retrieved rows."""
+    cited = _cited_numbers(answer)
+    allowed = _allowed_numbers(context)
+    return bool(cited) and cited <= allowed
+
+
+async def _ask_model(question: str, language: str, context: list[dict]) -> tuple[str | None, str | None]:
     language_name = "Kazakh" if language == "kk" else "Russian"
     system = (
         "You explain Kazakhstan law in simple words for students. "
@@ -224,14 +240,24 @@ async def _ask_model(question: str, language: str, context: list[dict]) -> str |
         "Remind the reader that this is educational and not legal advice."
     )
     payload = json.dumps({"question": question, "rows": context}, ensure_ascii=False)
+    if settings.gemini_api_key.strip():
+        text = await _complete("gemini", system, payload)
+        if text:
+            return text, "gemini"
+    if settings.openai_api_key.strip():
+        text = await _complete("openai", system, payload)
+        if text:
+            return text, "openai"
+    return None, None
+
+
+async def _complete(provider: str, system: str, payload: str) -> str | None:
     try:
-        if settings.ai_provider == "openai" and settings.openai_api_key:
-            return await _openai(system, payload)
-        if settings.gemini_api_key:
+        if provider == "gemini":
             return await _gemini(system, payload)
-    except httpx.HTTPError:
+        return await _openai(system, payload)
+    except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
         return None
-    return None
 
 
 async def _gemini(system: str, payload: str) -> str | None:
