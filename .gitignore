@@ -32,3 +32,20 @@ build/
 # Operating system
 .DS_Store
 Thumbs.db
+
+
+# Құпия конфигурация
+.env
+
+# Python уақытша файлдары
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Деректер базасының резервтік көшірмелері
+*.dump
+database/laws_backup*.json
+
+# Заңдарды жинау кезіндегі уақытша файлдар
+database/laws_fetched.json
+database/laws_review.xlsx
