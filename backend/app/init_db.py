@@ -1,8 +1,8 @@
 """Create the tables and load the starting data on a hosted database.
 
 Docker Compose does this through docker-entrypoint-initdb.d. A hosted
-PostgreSQL (Render, Railway) has no such hook, so the container runs this
-module before the API starts. Both SQL files are idempotent
+PostgreSQL (Neon on Vercel) has no such hook, so api/index.py runs this
+module on a cold start when INIT_DB=1. Both SQL files are idempotent
 (CREATE TABLE IF NOT EXISTS, ON CONFLICT / NOT EXISTS), so running it on
 every start is safe.
 

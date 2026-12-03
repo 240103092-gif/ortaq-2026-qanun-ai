@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-# Hosting platforms (Render, Railway) give the port in $PORT.
+# Hosting platforms give the port in $PORT.
 port="${PORT:-${APP_PORT:-8094}}"
 
 # On a hosted database there is no docker-entrypoint-initdb.d, so create the

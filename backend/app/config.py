@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     postgres_db: str = "qanun_ai"
     postgres_user: str = "qanun_admin"
     postgres_password: str = ""
-    # Hosting platforms such as Render give one connection string instead of
+    # Hosting platforms such as Vercel (Neon) give one connection string instead of
     # separate host/port/user values. When it is set, it wins.
     database_url_env: str = Field(default="", validation_alias="DATABASE_URL")
 
