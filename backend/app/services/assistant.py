@@ -70,6 +70,22 @@ async def answer_question(session: AsyncSession, question: str, language: str) -
     citations = _citations(article_hits, case_hits)
     context = _context_payload(article_hits, case_hits)
     ai_text, model = await _ask_model(question, language, context)
+    print(f"[AI DEBUG] Model: {model}", flush=True)
+    print(f"[AI DEBUG] Answer received: {bool(ai_text)}", flush=True)
+
+    if ai_text:
+        print(
+            f"[AI DEBUG] Cited articles: {_cited_numbers(ai_text)}",
+            flush=True
+        )
+        print(
+            f"[AI DEBUG] Allowed articles: {_allowed_numbers(context)}",
+            flush=True
+        )
+        print(
+            f"[AI DEBUG] Context valid: {_stays_inside_context(ai_text, context)}",
+            flush=True
+        )
     if ai_text and model and _stays_inside_context(ai_text, context):
         answer = ai_text
         ai_used = True
@@ -256,14 +272,25 @@ async def _complete(provider: str, system: str, payload: str) -> str | None:
         if provider == "gemini":
             return await _gemini(system, payload)
         return await _openai(system, payload)
-    except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError):
+    except httpx.HTTPStatusError as e:
+        print(
+            f"[AI ERROR] {provider}: HTTP {e.response.status_code}",
+            flush=True
+        )
+        return None
+
+    except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as e:
+        print(
+            f"[AI ERROR] {provider}: {type(e).__name__}",
+            flush=True
+        )
         return None
 
 
 async def _gemini(system: str, payload: str) -> str | None:
     url = (
         "https://generativelanguage.googleapis.com/v1beta/models/"
-        "gemini-2.5-flash:generateContent"
+        "gemini-flash-lite-latest:generateContent"
     )
     async with httpx.AsyncClient(timeout=20) as client:
         response = await client.post(

@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS legal_articles (
     document_id INT NOT NULL
         REFERENCES legal_documents(document_id),
     article_number VARCHAR(30) NOT NULL,
-    article_title VARCHAR(300),
+    article_title TEXT,
     article_text TEXT NOT NULL,
     explanation TEXT,
 
