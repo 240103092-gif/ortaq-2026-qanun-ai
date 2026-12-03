@@ -37,6 +37,21 @@ services:
       timeout: 5s
       retries: 5
 
+  api:
+    # FastAPI. Контейнер ішінде базаның хосты — db, порты — 5432.
+    build: ./backend
+    container_name: qanun_api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8094}:${APP_PORT:-8094}"
+    depends_on:
+      db:
+        condition: service_healthy
+
 # Деректерді сақтайтын Docker Volume
 volumes:
   postgres_data:
