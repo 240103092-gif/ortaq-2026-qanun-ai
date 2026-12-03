@@ -17,9 +17,29 @@ export type Category = {
 
 export type LegalDocument = {
   document_id: number
+  category_id: number | null
   title: string
   source_url: string
   category_name: string | null
+}
+
+export type LegalArticle = {
+  article_id: number
+  document_id: number
+  document_title: string | null
+  source_url: string | null
+  article_number: string
+  article_title: string | null
+  article_text: string
+  explanation: string | null
+}
+
+export type LegalCase = {
+  case_id: number
+  article_id: number | null
+  situation: string
+  recommended_action: string | null
+  responsibility: string | null
 }
 
 export type Citation = {
@@ -76,6 +96,18 @@ export async function getDocuments(): Promise<LegalDocument[]> {
   const response = await fetch("/api/documents")
   if (!response.ok) throw new Error(await readError(response))
   return response.json() as Promise<LegalDocument[]>
+}
+
+export async function getArticles(): Promise<LegalArticle[]> {
+  const response = await fetch("/api/articles")
+  if (!response.ok) throw new Error(await readError(response))
+  return response.json() as Promise<LegalArticle[]>
+}
+
+export async function getCases(): Promise<LegalCase[]> {
+  const response = await fetch("/api/cases")
+  if (!response.ok) throw new Error(await readError(response))
+  return response.json() as Promise<LegalCase[]>
 }
 
 export async function askQuestion(question: string, language: "kk" | "ru"): Promise<AskResponse> {
