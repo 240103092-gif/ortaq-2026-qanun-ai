@@ -231,7 +231,7 @@ const en: Copy = {
     { name: "Amanzhol", role: "Legal researcher" },
     { name: "Eskendir", role: "AI and backend developer" },
     { name: "Rasul", role: "Web developer" },
-    { name: "Ayaru", role: "Frontend and UI/UX developer" },
+    { name: "Aiaru", role: "Frontend and UI/UX developer" },
   ],
 
   chatTitle: "AI legal consultant",
