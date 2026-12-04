@@ -33,7 +33,7 @@ export function HomePage({
     : []
 
   return (
-    <div className="space-y-14 pt-8 md:space-y-16 md:pt-12">
+    <div className="space-y-12 pt-8 md:space-y-14 md:pt-10">
       {/* Hero */}
       <section className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="reveal">
@@ -41,7 +41,7 @@ export function HomePage({
             <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
             {text.heroEyebrow}
           </p>
-          <h1 className="mt-5 text-2xl text-primary md:text-3xl lg:text-[2.75rem]">{text.heroTitle}</h1>
+          <h1 className="mt-4 text-2xl text-primary md:text-3xl">{text.heroTitle}</h1>
           <p className="mt-4 max-w-xl text-base text-muted">{text.heroLead}</p>
 
           <form
@@ -70,7 +70,7 @@ export function HomePage({
         </div>
 
         <div className="reveal rounded-card bg-primary p-6 text-white shadow-raised md:p-8" style={delay(1, 80)}>
-          <p className="text-lg font-extrabold tracking-[-0.02em]">{text.popularTitle}</p>
+          <p className="text-base font-extrabold tracking-[-0.02em]">{text.popularTitle}</p>
           <ul className="mt-5 space-y-2">
             {text.popular.map((item) => (
               <li key={item}>
@@ -96,7 +96,7 @@ export function HomePage({
           <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {counts.map((item, index) => (
               <div key={item.label} className="reveal rounded-card border border-border bg-surface px-5 py-4 shadow-card" style={delay(index)}>
-                <dd className="text-3xl font-extrabold tracking-[-0.02em] text-primary">{item.value}</dd>
+                <dd className="text-2xl font-extrabold tracking-[-0.02em] text-primary">{item.value}</dd>
                 <dt className="mt-1 text-sm font-medium text-muted">{item.label}</dt>
               </div>
             ))}
@@ -106,7 +106,7 @@ export function HomePage({
 
       {/* How it works */}
       <section>
-        <h2 className="reveal text-2xl text-primary md:text-3xl">{text.howTitle}</h2>
+        <h2 className="reveal text-xl text-primary md:text-2xl">{text.howTitle}</h2>
         <ol className="mt-6 grid gap-4 md:grid-cols-3">
           {text.how.map((step, index) => (
             <li key={step.title} className="reveal rounded-card border border-border bg-surface p-6 shadow-card" style={delay(index, 60)}>
@@ -123,7 +123,7 @@ export function HomePage({
       {/* Areas of law */}
       {data.categories.length > 0 ? (
         <section>
-          <h2 className="reveal text-2xl text-primary md:text-3xl">{text.areasTitle}</h2>
+          <h2 className="reveal text-xl text-primary md:text-2xl">{text.areasTitle}</h2>
           <p className="reveal mt-2 text-muted">{text.areasLead}</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {data.categories.map((category, index) => (
@@ -150,27 +150,12 @@ export function HomePage({
       {/* Cases CTA */}
       <section className="reveal flex flex-col items-start justify-between gap-6 rounded-card bg-primary p-8 text-white shadow-raised md:flex-row md:items-center md:p-10">
         <div className="max-w-2xl">
-          <h2 className="text-xl md:text-2xl">{text.casesCtaTitle}</h2>
+          <h2 className="text-lg md:text-xl">{text.casesCtaTitle}</h2>
           <p className="mt-2 text-white/75">{text.casesCtaText}</p>
         </div>
         <Button type="button" variant="accent" onClick={() => onOpenCases(null)}>
           {text.casesCtaButton} →
         </Button>
-      </section>
-
-      {/* Team */}
-      <section>
-        <h2 className="reveal text-2xl text-primary md:text-3xl">{text.teamTitle}</h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {text.team.map((member, index) => (
-            <li key={member.name} className="reveal flex items-center gap-3 rounded-card border border-border bg-surface p-4 shadow-card" style={delay(index, 60)}>
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-base font-extrabold text-gold">
-                {member.name.charAt(0)}
-              </span>
-              <p className="font-bold text-primary">{member.name}</p>
-            </li>
-          ))}
-        </ul>
       </section>
     </div>
   )

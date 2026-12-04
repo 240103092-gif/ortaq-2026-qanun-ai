@@ -4,7 +4,7 @@
 :root {
   --primary: #0a2540; /* header, main buttons */
   --primary-hover: #17406b; /* lighter primary for hover */
-  --accent: #00a3c4; /* links, active elements */
+  --accent: #0e7490; /* links, active elements (5.4:1 on white) */
   --gold: #f2b705; /* important marks, article badge */
   --bg: #f5f9fc; /* page background */
   --surface: #ffffff; /* cards */
@@ -36,6 +36,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Montserrat runs wide, so a 15px base reads like 16px in most UI fonts. */
+  font-size: 93.75%;
 }
 
 body {
