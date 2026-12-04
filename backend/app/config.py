@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +23,9 @@ class Settings(BaseSettings):
     postgres_db: str = "qanun_ai"
     postgres_user: str = "qanun_admin"
     postgres_password: str = ""
+    # Hosting platforms such as Vercel (Neon) give one connection string instead of
+    # separate host/port/user values. When it is set, it wins.
+    database_url_env: str = Field(default="", validation_alias="DATABASE_URL")
 
     ai_provider: str = "gemini"
     gemini_api_key: str = ""
@@ -39,6 +43,8 @@ class Settings(BaseSettings):
 
     @property
     def database_url(self) -> str:
+        if self.database_url_env.strip():
+            return _psycopg_url(self.database_url_env.strip())
         user = _quote(self.postgres_user)
         password = _quote(self.postgres_password)
         return (
@@ -61,6 +67,14 @@ class Settings(BaseSettings):
     @property
     def ai_configured(self) -> bool:
         return self.gemini_configured or self.openai_configured
+
+
+def _psycopg_url(url: str) -> str:
+    """Point a plain postgres:// or postgresql:// URL at the psycopg driver."""
+    for prefix in ("postgresql+psycopg://", "postgresql://", "postgres://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
 
 
 def _quote(value: str) -> str:
