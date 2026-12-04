@@ -44,7 +44,7 @@ export function ChatPage({
     <div className="mx-auto flex max-w-3xl flex-col pt-8 md:pt-12">
       <div className="reveal flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl text-primary md:text-5xl">{text.chatTitle}</h1>
+          <h1 className="text-2xl text-primary md:text-4xl">{text.chatTitle}</h1>
           <p className="mt-3 max-w-2xl text-muted">{text.chatLead}</p>
         </div>
         {messages.length > 0 ? (

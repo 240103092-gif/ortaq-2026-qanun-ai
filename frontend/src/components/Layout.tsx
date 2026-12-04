@@ -15,7 +15,7 @@ export function Logo() {
         </svg>
       </span>
       <span className="leading-none">
-        <span className="block text-xl font-extrabold tracking-[-0.02em] text-white">QANUN AI</span>
+        <span className="block text-lg font-extrabold tracking-[-0.02em] text-white">QANUN AI</span>
         <span className="mt-1 block text-[0.62rem] font-bold uppercase tracking-[0.24em] text-gold">ORTAQ 2026</span>
       </span>
     </a>
