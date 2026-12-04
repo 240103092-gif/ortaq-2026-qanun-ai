@@ -45,14 +45,6 @@ const kk = {
   casesCtaTitle: "Өмірлік жағдайлар",
   casesCtaText: "Нақты жағдайда не істеу керек, қандай жауапкершілік бар — бәрі бір карточкада.",
   casesCtaButton: "Жағдайларды қарау",
-  teamTitle: "Команда",
-  team: [
-    { name: "Жанерке" },
-    { name: "Аманжол" },
-    { name: "Ескендір" },
-    { name: "Расул" },
-    { name: "Айару" },
-  ],
 
   // Chat
   chatTitle: "AI заң кеңесшісі",
@@ -165,14 +157,6 @@ const ru: Copy = {
   casesCtaTitle: "Жизненные ситуации",
   casesCtaText: "Что делать в конкретной ситуации и какая ответственность предусмотрена — в одной карточке.",
   casesCtaButton: "Смотреть ситуации",
-  teamTitle: "Команда",
-  team: [
-    { name: "Жанерке" },
-    { name: "Аманжол" },
-    { name: "Ескендир" },
-    { name: "Расул" },
-    { name: "Айару" },
-  ],
 
   chatTitle: "AI-консультант по праву",
   chatLead: "Ответы опираются только на проверенные статьи в базе. Если статья не найдена, ассистент ничего не выдумывает.",
@@ -281,14 +265,6 @@ const en: Copy = {
   casesCtaTitle: "Life situations",
   casesCtaText: "What to do in a specific situation and what liability applies — all on one card.",
   casesCtaButton: "See situations",
-  teamTitle: "Team",
-  team: [
-    { name: "Zhanerke" },
-    { name: "Amanzhol" },
-    { name: "Eskendir" },
-    { name: "Rasul" },
-    { name: "Aiaru" },
-  ],
 
   chatTitle: "AI legal consultant",
   chatLead: "Answers rely only on verified articles in the database. If no article matches, the assistant does not make anything up.",

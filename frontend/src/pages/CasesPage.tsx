@@ -47,7 +47,7 @@ export function CasesPage({
 
   return (
     <div className="pt-10">
-      <h1 className="reveal text-2xl text-primary md:text-4xl">{text.casesTitle}</h1>
+      <h1 className="reveal text-xl text-primary md:text-2xl">{text.casesTitle}</h1>
       <p className="reveal mt-3 max-w-2xl text-muted">{text.casesLead}</p>
 
       <div className="reveal mt-8 flex flex-col gap-4">
@@ -139,7 +139,7 @@ function CaseCard({
   return (
     <li className="reveal flex flex-col rounded-card border border-border bg-surface p-6 shadow-card transition duration-200 hover:shadow-raised">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">{text.situation}</p>
-      <h2 className="mt-2 text-lg text-primary md:text-xl">{item.situation}</h2>
+      <h2 className="mt-2 text-base text-primary md:text-lg">{item.situation}</h2>
 
       {item.recommended_action ? (
         <div className="mt-5 rounded-2xl border-l-4 border-accent bg-accent/10 px-4 py-3">
