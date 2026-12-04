@@ -1,4 +1,4 @@
-export type Language = "kk" | "ru"
+export type Language = "kk" | "ru" | "en"
 
 const kk = {
   mark: "QANUN AI",
@@ -38,7 +38,7 @@ const kk = {
   areasLead: "Сізді қай сала қызықтырады? Таңдасаңыз, сол сала бойынша жағдайлар ашылады.",
   howTitle: "Қалай жұмыс істейді",
   how: [
-    { title: "Сұрақ қоясыз", text: "Қазақ немесе орыс тілінде, күнделікті сөзбен жазасыз." },
+    { title: "Сұрақ қоясыз", text: "Қазақ, орыс немесе ағылшын тілінде, күнделікті сөзбен жазасыз." },
     { title: "Бап ізделеді", text: "Жүйе тексерілген дерекқордан сәйкес заң баптарын табады." },
     { title: "Түсінікті жауап", text: "AI бапты қарапайым тілге аударып, ресми дереккөзге сілтеме береді." },
   ],
@@ -130,7 +130,7 @@ const ru: Copy = {
   areasLead: "Что вас интересует? Выберите отрасль, чтобы открыть ситуации по ней.",
   howTitle: "Как это работает",
   how: [
-    { title: "Вы задаёте вопрос", text: "На казахском или русском, обычными словами." },
+    { title: "Вы задаёте вопрос", text: "На казахском, русском или английском, обычными словами." },
     { title: "Поиск статьи", text: "Система находит подходящие статьи закона в проверенной базе." },
     { title: "Понятный ответ", text: "AI объясняет статью простым языком и даёт ссылку на официальный источник." },
   ],
@@ -181,4 +181,92 @@ const ru: Copy = {
   offline: "Не удалось подключиться к серверу. Проверьте, запущен ли backend.",
 }
 
-export const copy: Record<Language, Copy> = { kk, ru }
+const en: Copy = {
+  mark: "QANUN AI",
+  edition: "ORTAQ 2026",
+  nav: {
+    home: "Home",
+    chat: "AI consultant",
+    cases: "Life situations",
+  },
+  disclaimer: "This information is for general guidance and does not replace advice from a lawyer.",
+  footer: "A student project to improve legal literacy among citizens of Kazakhstan.",
+
+  heroEyebrow: "Legal literacy platform",
+  heroTitle: "The law in plain words",
+  heroLead:
+    "Ask a question about your rights. QANUN AI answers from the official articles of the laws of the Republic of Kazakhstan and shows the source.",
+  heroPlaceholder: "For example: how long can a probation period last?",
+  heroSubmit: "Ask",
+  popularTitle: "Popular questions",
+  popular: [
+    "How long can a probation period last?",
+    "What should I do if my employer delays my salary?",
+    "Can I return a faulty product to the shop?",
+    "Can a student be expelled without a reason?",
+    "How do I appeal an administrative fine?",
+  ],
+  statsTitle: "In the database",
+  stats: {
+    categories: "areas of law",
+    documents: "laws and codes",
+    articles: "articles",
+    cases: "life situations",
+  },
+  statsOffline: "The server is not connected yet — database figures will appear later.",
+  areasTitle: "Areas of law",
+  areasLead: "What are you interested in? Choose an area to see the situations it covers.",
+  howTitle: "How it works",
+  how: [
+    { title: "You ask", text: "In Kazakh, Russian or English, in everyday words." },
+    { title: "Articles are found", text: "The system finds the matching articles of law in a verified database." },
+    { title: "A clear answer", text: "AI explains the article in plain language and links to the official source." },
+  ],
+  casesCtaTitle: "Life situations",
+  casesCtaText: "What to do in a specific situation and what liability applies — all on one card.",
+  casesCtaButton: "See situations",
+  teamTitle: "Team",
+  team: [
+    { name: "Zhanerke", role: "Team lead, security engineer" },
+    { name: "Amanzhol", role: "Legal researcher" },
+    { name: "Eskendir", role: "AI and backend developer" },
+    { name: "Rasul", role: "Web developer" },
+    { name: "Ayaru", role: "Frontend and UI/UX developer" },
+  ],
+
+  chatTitle: "AI legal consultant",
+  chatLead: "Answers rely only on verified articles in the database. If no article matches, the assistant does not make anything up.",
+  chatEmpty: "Type your question or pick one of the examples below.",
+  chatPlaceholder: "Type your question…",
+  chatSend: "Send",
+  chatWaiting: "Searching the articles of law…",
+  chatClear: "New conversation",
+  chatHint: "Enter to send, Shift+Enter for a new line",
+  you: "You",
+  fromDatabase: "From the database",
+  fromModel: "AI",
+  sourcesTitle: "Legal basis",
+  openSource: "Open the official text",
+  noCitation: "No matching article was found. Try rephrasing the question or contact a lawyer.",
+  relatedDocs: "Related documents",
+  errorPrefix: "Error",
+
+  casesTitle: "Life situations",
+  casesLead: "Common everyday situations: what to do and what the law says. Situations are written in Kazakh; ask the AI consultant for an English explanation.",
+  casesSearch: "Search situations…",
+  allAreas: "All",
+  situation: "Situation",
+  action: "What to do",
+  responsibility: "Liability",
+  basedOn: "Legal basis",
+  showArticle: "Show article text",
+  hideArticle: "Hide article text",
+  simple: "In plain words",
+  askAbout: "Ask the AI about this",
+  casesEmpty: "No life situations have been added to the database yet. They will appear here once the legal researcher has prepared them.",
+  casesNoMatch: "Nothing matches your search.",
+  loading: "Loading…",
+  offline: "Could not connect to the server. Check that the backend is running.",
+}
+
+export const copy: Record<Language, Copy> = { kk, ru, en }

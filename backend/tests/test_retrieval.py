@@ -41,6 +41,8 @@ def test_model_reply_with_unknown_article_is_rejected() -> None:
     assert not _stays_inside_context("99-бап бойынша айыппұл бар.", context)
     assert not _stays_inside_context("136-бап бойынша сынақ мерзімі бар.", context)
     assert not _stays_inside_context("Дерекқорда мұндай ереже жоқ.", context)
+    assert _stays_inside_context("Under Article 36 the probation period is set in the contract.", context)
+    assert not _stays_inside_context("Under Article 99 there is a fine.", context)
 
 
 def test_gemini_runs_first_and_openai_is_only_the_fallback(monkeypatch) -> None:

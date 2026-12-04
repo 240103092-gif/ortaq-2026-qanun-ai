@@ -2,6 +2,8 @@ import type { Copy, Language } from "../lib/copy"
 import type { Route } from "../lib/router"
 import { cn } from "../lib/utils"
 
+const languageLabels: Record<Language, string> = { kk: "ҚАЗ", ru: "РУС", en: "ENG" }
+
 export function Logo() {
   return (
     <a href="#/" className="flex items-center gap-3" aria-label="QANUN AI">
@@ -55,8 +57,8 @@ export function Header({
             </a>
           ))}
         </div>
-        <div className="order-2 flex rounded-full border border-line bg-card p-1 md:order-3" role="group" aria-label="Тіл / Язык">
-          {(["kk", "ru"] as const).map((item) => (
+        <div className="order-2 flex rounded-full border border-line bg-card p-1 md:order-3" role="group" aria-label="Тіл / Язык / Language">
+          {(["kk", "ru", "en"] as const).map((item) => (
             <button
               key={item}
               type="button"
@@ -67,7 +69,7 @@ export function Header({
               )}
               onClick={() => onLanguage(item)}
             >
-              {item === "kk" ? "ҚАЗ" : "РУС"}
+              {languageLabels[item]}
             </button>
           ))}
         </div>

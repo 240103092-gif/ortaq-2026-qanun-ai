@@ -49,7 +49,7 @@ const emptyData: LegalData = {
 function initialLanguage(): Language {
   try {
     const saved = window.localStorage.getItem("qanun-language")
-    if (saved === "kk" || saved === "ru") return saved
+    if (saved === "kk" || saved === "ru" || saved === "en") return saved
   } catch {
     // Storage can be unavailable (private mode); fall back to Kazakh.
   }
