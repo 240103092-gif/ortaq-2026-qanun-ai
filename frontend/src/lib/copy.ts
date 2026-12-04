@@ -47,11 +47,11 @@ const kk = {
   casesCtaButton: "Жағдайларды қарау",
   teamTitle: "Команда",
   team: [
-    { name: "Жанерке", role: "Команда жетекшісі, қауіпсіздік инженері" },
-    { name: "Аманжол", role: "Құқықтық зерттеуші" },
-    { name: "Ескендір", role: "AI және backend әзірлеуші" },
-    { name: "Расул", role: "Веб-әзірлеуші" },
-    { name: "Айару", role: "Frontend және UI/UX әзірлеуші" },
+    { name: "Жанерке" },
+    { name: "Аманжол" },
+    { name: "Ескендір" },
+    { name: "Расул" },
+    { name: "Айару" },
   ],
 
   // Chat
@@ -167,11 +167,11 @@ const ru: Copy = {
   casesCtaButton: "Смотреть ситуации",
   teamTitle: "Команда",
   team: [
-    { name: "Жанерке", role: "Руководитель команды, инженер по безопасности" },
-    { name: "Аманжол", role: "Правовой исследователь" },
-    { name: "Ескендир", role: "AI и backend-разработчик" },
-    { name: "Расул", role: "Веб-разработчик" },
-    { name: "Айару", role: "Frontend и UI/UX-разработчик" },
+    { name: "Жанерке" },
+    { name: "Аманжол" },
+    { name: "Ескендир" },
+    { name: "Расул" },
+    { name: "Айару" },
   ],
 
   chatTitle: "AI-консультант по праву",
@@ -283,11 +283,11 @@ const en: Copy = {
   casesCtaButton: "See situations",
   teamTitle: "Team",
   team: [
-    { name: "Zhanerke", role: "Team lead, security engineer" },
-    { name: "Amanzhol", role: "Legal researcher" },
-    { name: "Eskendir", role: "AI and backend developer" },
-    { name: "Rasul", role: "Web developer" },
-    { name: "Aiaru", role: "Frontend and UI/UX developer" },
+    { name: "Zhanerke" },
+    { name: "Amanzhol" },
+    { name: "Eskendir" },
+    { name: "Rasul" },
+    { name: "Aiaru" },
   ],
 
   chatTitle: "AI legal consultant",
