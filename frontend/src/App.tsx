@@ -33,7 +33,7 @@ export type LegalData = {
 
 export type ChatMessage =
   | { id: number; role: "user"; text: string }
-  | { id: number; role: "assistant"; response: AskResponse }
+  | { id: number; role: "assistant"; response: AskResponse; feedback?: "up" | "down" }
   | { id: number; role: "error"; text: string }
 
 const emptyData: LegalData = {
@@ -44,6 +44,35 @@ const emptyData: LegalData = {
   documents: [],
   articles: [],
   cases: [],
+}
+
+const CHAT_STORAGE_KEY = "qanun-chat"
+const CHAT_HISTORY_LIMIT = 60
+
+function loadChat(): ChatMessage[] {
+  try {
+    const raw = window.localStorage.getItem(CHAT_STORAGE_KEY)
+    const parsed: unknown = raw ? JSON.parse(raw) : []
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter(
+      (item): item is ChatMessage =>
+        typeof item === "object" &&
+        item !== null &&
+        typeof (item as ChatMessage).id === "number" &&
+        ["user", "assistant", "error"].includes((item as ChatMessage).role),
+    )
+  } catch {
+    return []
+  }
+}
+
+function saveChat(messages: ChatMessage[]) {
+  try {
+    if (messages.length === 0) window.localStorage.removeItem(CHAT_STORAGE_KEY)
+    else window.localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages.slice(-CHAT_HISTORY_LIMIT)))
+  } catch {
+    // Storage full or unavailable: the chat still works for this visit.
+  }
 }
 
 function initialLanguage(): Language {
@@ -60,10 +89,10 @@ export default function App() {
   const route = useRoute()
   const [language, setLanguageState] = useState<Language>(initialLanguage)
   const [data, setData] = useState<LegalData>(emptyData)
-  const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [messages, setMessages] = useState<ChatMessage[]>(loadChat)
   const [asking, setAsking] = useState(false)
   const [casesCategory, setCasesCategory] = useState<number | null>(null)
-  const nextId = useRef(1)
+  const nextId = useRef(messages.reduce((max, item) => Math.max(max, item.id), 0) + 1)
 
   const text = copy[language]
 
@@ -79,6 +108,20 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = language
   }, [language])
+
+  useEffect(() => {
+    saveChat(messages)
+  }, [messages])
+
+  function setFeedback(id: number, value: "up" | "down") {
+    setMessages((current) =>
+      current.map((item) =>
+        item.id === id && item.role === "assistant"
+          ? { ...item, feedback: item.feedback === value ? undefined : value }
+          : item,
+      ),
+    )
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -153,6 +196,8 @@ export default function App() {
             asking={asking}
             onAsk={ask}
             onClear={() => setMessages([])}
+            onFeedback={setFeedback}
+            language={language}
           />
         ) : null}
         {route === "cases" ? (
