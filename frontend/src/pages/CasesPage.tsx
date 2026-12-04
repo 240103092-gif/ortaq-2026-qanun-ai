@@ -47,10 +47,10 @@ export function CasesPage({
 
   return (
     <div className="pt-10">
-      <h1 className="font-serif text-4xl text-ink md:text-5xl">{text.casesTitle}</h1>
-      <p className="mt-3 max-w-2xl leading-7 text-ink/75">{text.casesLead}</p>
+      <h1 className="reveal text-3xl text-primary md:text-5xl">{text.casesTitle}</h1>
+      <p className="reveal mt-3 max-w-2xl text-muted">{text.casesLead}</p>
 
-      <div className="mt-8 flex flex-col gap-4">
+      <div className="reveal mt-8 flex flex-col gap-4">
         <label htmlFor="cases-search" className="sr-only">
           {text.casesSearch}
         </label>
@@ -60,7 +60,7 @@ export function CasesPage({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={text.casesSearch}
-          className="w-full rounded-full border border-line bg-card px-5 py-3 outline-none placeholder:text-ink/40 focus:border-brass md:max-w-md"
+          className="w-full rounded-full border border-border bg-surface px-5 py-3 font-medium shadow-card outline-none placeholder:font-normal placeholder:text-muted focus:border-accent md:max-w-md"
         />
         {data.categories.length > 0 ? (
           <div className="flex flex-wrap gap-2" role="group" aria-label={text.areasTitle}>
@@ -78,7 +78,7 @@ export function CasesPage({
 
       <div className="mt-8">
         {data.loading ? (
-          <p className="text-ink/60">{text.loading}</p>
+          <p className="text-muted">{text.loading}</p>
         ) : data.error && data.cases.length === 0 ? (
           <Notice>{text.offline}</Notice>
         ) : data.cases.length === 0 ? (
@@ -110,8 +110,8 @@ function FilterChip({ active, onClick, children }: { active: boolean; onClick: (
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "rounded-full border px-4 py-2 text-sm font-semibold transition",
-        active ? "border-pine bg-pine text-paper" : "border-line bg-card text-ink/75 hover:border-brass",
+        "rounded-full border px-4 py-2 text-sm font-semibold transition duration-200 hover:-translate-y-0.5",
+        active ? "border-primary bg-primary text-white" : "border-border bg-surface text-text hover:border-accent hover:text-accent",
       )}
     >
       {children}
@@ -120,7 +120,7 @@ function FilterChip({ active, onClick, children }: { active: boolean; onClick: (
 }
 
 function Notice({ children }: { children: string }) {
-  return <p className="rounded-[1.5rem] border border-dashed border-line px-6 py-8 text-center text-ink/65">{children}</p>
+  return <p className="rounded-card border border-dashed border-border bg-surface/60 px-6 py-8 text-center text-muted">{children}</p>
 }
 
 function CaseCard({
@@ -137,35 +137,35 @@ function CaseCard({
   const [open, setOpen] = useState(false)
 
   return (
-    <li className="flex flex-col rounded-[1.75rem] border border-line bg-card p-6">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brass">{text.situation}</p>
-      <h2 className="mt-2 font-serif text-2xl leading-snug text-ink">{item.situation}</h2>
+    <li className="reveal flex flex-col rounded-card border border-border bg-surface p-6 shadow-card transition duration-200 hover:shadow-raised">
+      <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">{text.situation}</p>
+      <h2 className="mt-2 text-xl text-primary md:text-2xl">{item.situation}</h2>
 
       {item.recommended_action ? (
-        <div className="mt-5 rounded-2xl bg-moss/10 px-4 py-3">
-          <p className="text-sm font-semibold text-moss">✓ {text.action}</p>
-          <p className="mt-1 whitespace-pre-line text-sm leading-6">{item.recommended_action}</p>
+        <div className="mt-5 rounded-2xl border-l-4 border-accent bg-accent/10 px-4 py-3">
+          <p className="text-sm font-bold text-primary">✓ {text.action}</p>
+          <p className="mt-1 whitespace-pre-line text-sm">{item.recommended_action}</p>
         </div>
       ) : null}
 
       {item.responsibility ? (
-        <div className="mt-3 rounded-2xl bg-brass/10 px-4 py-3">
-          <p className="text-sm font-semibold text-brass">! {text.responsibility}</p>
-          <p className="mt-1 whitespace-pre-line text-sm leading-6">{item.responsibility}</p>
+        <div className="mt-3 rounded-2xl border-l-4 border-gold bg-gold/15 px-4 py-3">
+          <p className="text-sm font-bold text-primary">! {text.responsibility}</p>
+          <p className="mt-1 whitespace-pre-line text-sm">{item.responsibility}</p>
         </div>
       ) : null}
 
       {article ? (
-        <div className="mt-4 border-t border-line pt-4">
-          <p className="text-sm font-semibold text-pine">{text.basedOn}</p>
-          <p className="mt-1 text-sm">
+        <div className="mt-4 border-t border-border pt-4">
+          <p className="flex items-center gap-2 text-sm font-bold text-primary"><span className="rounded-md bg-gold px-2 py-0.5 text-xs font-extrabold">⚖</span>{text.basedOn}</p>
+          <p className="mt-1 text-sm font-medium">
             {article.document_title ? `${article.document_title}, ` : ""}
             {article.article_number}
             {article.article_title ? ` — ${article.article_title}` : ""}
           </p>
           {article.explanation ? (
-            <p className="mt-2 text-sm leading-6 text-ink/80">
-              <span className="font-semibold">{text.simple}: </span>
+            <p className="mt-2 text-sm text-muted">
+              <span className="font-bold text-text">{text.simple}: </span>
               {article.explanation}
             </p>
           ) : null}
@@ -174,18 +174,18 @@ function CaseCard({
               type="button"
               aria-expanded={open}
               onClick={() => setOpen((value) => !value)}
-              className="font-semibold text-moss underline decoration-brass underline-offset-4"
+              className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
             >
               {open ? text.hideArticle : text.showArticle}
             </button>
             {article.source_url ? (
-              <a className="font-semibold text-moss underline decoration-brass underline-offset-4" href={article.source_url} target="_blank" rel="noreferrer">
+              <a className="font-semibold text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent" href={article.source_url} target="_blank" rel="noreferrer">
                 {text.openSource} ↗
               </a>
             ) : null}
           </div>
           {open ? (
-            <blockquote className="mt-3 max-h-64 overflow-y-auto whitespace-pre-line rounded-2xl bg-paper px-4 py-3 text-sm leading-6 text-ink/85">
+            <blockquote className="mt-3 max-h-64 overflow-y-auto whitespace-pre-line rounded-2xl bg-bg px-4 py-3 text-sm text-text">
               {article.article_text}
             </blockquote>
           ) : null}
@@ -193,7 +193,7 @@ function CaseCard({
       ) : null}
 
       <div className="mt-auto pt-5">
-        <Button type="button" variant="ghost" className="border border-line" onClick={() => onAsk(item.situation)}>
+        <Button type="button" variant="outline" size="sm" onClick={() => onAsk(item.situation)}>
           {text.askAbout} →
         </Button>
       </div>

@@ -1,27 +1,112 @@
 @import "tailwindcss";
 
-@theme {
-  --font-serif: "Literata", "Times New Roman", serif;
-  --font-sans: "Manrope", "Segoe UI", sans-serif;
-  --color-paper: #f3ecdf;
-  --color-ink: #1c1915;
-  --color-pine: #17382c;
-  --color-moss: #2f6a4a;
-  --color-brass: #8d6230;
-  --color-card: #fffaf2;
-  --color-line: #e2d3bc;
+/* Design tokens. Every colour in the UI comes from these variables. */
+:root {
+  --primary: #0a2540; /* header, main buttons */
+  --primary-hover: #17406b; /* lighter primary for hover */
+  --accent: #00a3c4; /* links, active elements */
+  --gold: #f2b705; /* important marks, article badge */
+  --bg: #f5f9fc; /* page background */
+  --surface: #ffffff; /* cards */
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+
+  --radius-card: 20px;
+  --shadow-card: 0 10px 30px rgba(10, 37, 64, 0.08);
+  --shadow-raised: 0 14px 36px rgba(10, 37, 64, 0.14);
+}
+
+/* Expose the tokens to Tailwind utilities (bg-primary, text-muted, …). */
+@theme inline {
+  --font-sans: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --radius-card: var(--radius-card);
+  --shadow-card: var(--shadow-card);
+  --shadow-raised: var(--shadow-raised);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top left, rgb(141 98 48 / 0.16), transparent 28rem),
-    var(--color-paper);
-  color: var(--color-ink);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 #root {
   min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+/* Elements slide up and fade in as a page opens. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  animation: fade-up 0.5s ease-out both;
+}
+
+/* "Thinking…" dots in the chat */
+@keyframes typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.typing-dot {
+  animation: typing 1.2s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
