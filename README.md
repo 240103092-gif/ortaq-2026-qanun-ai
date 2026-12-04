@@ -21,7 +21,7 @@ to improve legal literacy in Kazakhstan.
 | Amanzhol | Legal Researcher |
 | Eskendir | AI & Backend Developer |
 | Rasul | Web Developer |
-| Ayaru | Frontend & UI/UX Developer |
+| Aiaru | Frontend & UI/UX Developer |
 
 ## Proposed Technology Stack
 
