@@ -59,7 +59,7 @@ export type CatalogItem = {
 
 export type AskResponse = {
   answer: string
-  language: "kk" | "ru"
+  language: "kk" | "ru" | "en"
   citations: Citation[]
   catalog: CatalogItem[]
   grounded: boolean
@@ -110,7 +110,7 @@ export async function getCases(): Promise<LegalCase[]> {
   return response.json() as Promise<LegalCase[]>
 }
 
-export async function askQuestion(question: string, language: "kk" | "ru"): Promise<AskResponse> {
+export async function askQuestion(question: string, language: "kk" | "ru" | "en"): Promise<AskResponse> {
   const response = await fetch("/api/ask", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

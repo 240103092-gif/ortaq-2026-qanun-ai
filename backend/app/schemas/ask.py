@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=2, max_length=800)
-    language: Literal["kk", "ru"] | None = None
+    language: Literal["kk", "ru", "en"] | None = None
 
 
 class Citation(BaseModel):
@@ -25,7 +25,7 @@ class CatalogItem(BaseModel):
 
 class AskResponse(BaseModel):
     answer: str
-    language: Literal["kk", "ru"]
+    language: Literal["kk", "ru", "en"]
     citations: list[Citation]
     catalog: list[CatalogItem]
     grounded: bool
