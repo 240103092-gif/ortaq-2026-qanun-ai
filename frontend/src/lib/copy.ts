@@ -51,7 +51,7 @@ const kk = {
     { name: "Аманжол", role: "Құқықтық зерттеуші" },
     { name: "Ескендір", role: "AI және backend әзірлеуші" },
     { name: "Расул", role: "Веб-әзірлеуші" },
-    { name: "Аяру", role: "Frontend және UI/UX әзірлеуші" },
+    { name: "Айару", role: "Frontend және UI/UX әзірлеуші" },
   ],
 
   // Chat
@@ -143,7 +143,7 @@ const ru: Copy = {
     { name: "Аманжол", role: "Правовой исследователь" },
     { name: "Ескендир", role: "AI и backend-разработчик" },
     { name: "Расул", role: "Веб-разработчик" },
-    { name: "Аяру", role: "Frontend и UI/UX-разработчик" },
+    { name: "Айару", role: "Frontend и UI/UX-разработчик" },
   ],
 
   chatTitle: "AI-консультант по праву",
